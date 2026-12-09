@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Günlük Ajanda & Verim Takibi — Ela Nur Şahin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdf2f8;
+      color: #4a2c3a;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .kapsayici {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .ust-baslik {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #831843;
+    }
+    .isim-satir {
+      font-size: 13px;
+      color: #9d5c74;
+      letter-spacing: 0.3px;
+    }
+    .alt-yazi {
+      margin: 0 0 20px 0;
+      color: #9d5c74;
+      font-size: 14px;
+    }
+    .panel {
+      background: #fff7fa;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #f5d0e0;
+      box-shadow: 0 6px 20px rgba(131, 24, 67, 0.05);
+      margin-bottom: 24px;
+    }
+    .satir-grup {
+      margin-bottom: 16px;
+    }
+    .grup-baslik {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #702442;
+      display: block;
+    }
+    .secenekler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kutu-etiket {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fce7f3;
+      border: 1px solid #f3c4dc;
+      color: #5b253c;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    input[type="date"], input[type="number"], input[type="text"] {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #ebb8cf;
+      background: #fffbfd;
+      color: #4a2c3a;
+      font-size: 14px;
+    }
+    .ikili-alan {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    button.kaydet-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #c06c8d;
+      color: #fff9fb;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button.kaydet-btn:hover {
+      background: #ab5878;
+    }
+
+    /* Ajanda Kayıt Kartları */
+    .ajanda-baslik {
+      font-size: 18px;
+      font-weight: bold;
+      color: #831843;
+      margin-bottom: 12px;
+    }
+    .gun-satiri {
+      background: #fff7fa;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      border: 1px solid #f5d0e0;
+      box-shadow: 0 4px 14px rgba(131, 24, 67, 0.04);
+      border-left: 6px solid #d48ca8;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .tarih-satir {
+      font-weight: bold;
+      font-size: 16px;
+      color: #6b213e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .verim-rozet {
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    .detay-metin {
+      font-size: 13px;
+      color: #5d3747;
+      line-height: 1.6;
+    }
+    .not-bonus {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #831843;
+      background: #fce7f3;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+    .sil-btn {
+      background: #d9829f;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sil-btn:hover {
+      background: #c46d8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="kapsayici">
+    <div class="ust-baslik">
+      <h1>Günlük Ajanda & Verim Takibi</h1>
+      <span class="isim-satir">Ela Nur Şahin</span>
+    </div>
+    <p class="alt-yazi">10.12.2026 itibarıyla günlük öğün, spor, ders ve su tüketimini kaydet.</p>
+
+    <form class="panel" id="ajandaFormu">
+      <div class="ikili-alan satir-grup">
+        <div>
+          <label class="grup-baslik" for="tarihSecimi">Tarih</label>
+          <input type="date" id="tarihSecimi" value="2026-12-10" required />
+        </div>
+        <div>
+          <label class="grup-baslik" for="suMiktari">Su Miktarı (Litre — Min: 2.0 L)</label>
+          <input type="number" id="suMiktari" step="0.1" min="0" placeholder="Örn: 2.0" required />
+        </div>
+      </div>
+
+      <div class="satir-grup">
+        <span class="grup-baslik">Öğünler</span>
+        <div class="secenekler">
+          <label class="kutu-etiket"><input type="checkbox" name="ogun" value="Kahvaltı" /> Kahvaltı</label>
+          <label class="kutu-etiket"><input type="checkbox" name="ogun" value="Öğle Yemeği" /> Öğle Yemeği</label>
+          <label class="kutu-etiket"><input type="checkbox" name="ogun" value="Akşam Yemeği" /> Akşam Yemeği</label>
+        </div>
+      </div>
+
+      <div class="satir-grup">
+        <span class="grup-baslik">Spor</span>
+        <div class="secenekler">
+          <label class="kutu-etiket"><input type="checkbox" name="spor" value="Kalça-Bacak" /> Kalça-Bacak</label>
+          <label class="kutu-etiket"><input type="checkbox" name="spor" value="Üst vücut" /> Üst vücut</label>
+          <label class="kutu-etiket"><input type="checkbox" name="spor" value="Karın" /> Karın</label>
+          <label class="kutu-etiket"><input type="checkbox" name="spor" value="Kardiyo" /> Kardiyo</label>
+        </div>
+      </div>
+
+      <div class="satir-grup">
+        <span class="grup-baslik">Ders</span>
+        <div class="secenekler">
+          <label class="kutu-etiket"><input type="checkbox" name="ders" value="Almanca" /> Almanca</label>
+          <label class="kutu-etiket"><input type="checkbox" name="ders" value="İngilizce" /> İngilizce</label>
+          <label class="kutu-etiket"><input type="checkbox" name="ders" value="Matematik" /> Matematik</label>
+          <label class="kutu-etiket"><input type="checkbox" name="ders" value="Fizik" /> Fizik</label>
+          <label class="kutu-etiket"><input type="checkbox" name="ders" value="Diğer" /> Diğer</label>
+        </div>
+      </div>
+
+      <div class="satir-grup">
+        <label class="grup-baslik" for="gunNotu">Gün Notu (Sosyalleşme veya yeni bir yer gördüysen yaz)</label>
+        <input type="text" id="gunNotu" style="width: 100%; box-sizing: border-box;" placeholder="Örn: Arkadaşla buluştum, yeni bir kafe/yer gördüm..." />
+      </div>
+
+      <button type="submit" class="kaydet-btn">Günü Kaydet ve Verimi Hesapla</button>
+    </form>
+
+    <div class="ajanda-baslik">Ajanda Kayıtları</div>
+    <div id="ajandaListesi"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("ajandaFormu");
+    const tarihSecimi = document.getElementById("tarihSecimi");
+    const suMiktari = document.getElementById("suMiktari");
+    const gunNotu = document.getElementById("gunNotu");
+    const ajandaListesi = document.getElementById("ajandaListesi");
+    const minimumSu = 2.0;
+
+    // Notta geçerse verimi artıran kelimeler
+    const sosyallesmeKelimeleri = [
+      "sosyal", "sosyalles", "arkadas", "arkadaş", "bulus", "buluş",
+      "sohbet", "kahve", "buluştum", "bulustum", "etkinlik", "disari", "dışarı"
+    ];
+    const yeniYerKelimeleri = [
+      "yeni yer", "yeni bir yer", "farkli yer", "farklı yer", "gezi",
+      "kesif", "keşif", "ilk kez", "ilk defa", "yeni mekan", "yeni kafe"
+    ];
+
+    let kayitlar = JSON.parse(localStorage.getItem("elaGunlukAjanda")) || [];
+
+    function tarihiFormatla(tarihStr) {
+      const parcalar = tarihStr.split("-");
+      return `${parcalar[2]}.${parcalar[1]}.${parcalar[0]}`;
+    }
+
+    function notAnaliziYap(notMetni) {
+      const kucukNot = (notMetni || "").toLowerCase();
+      const sosyallesti = sosyallesmeKelimeleri.some((kelime) => kucukNot.includes(kelime));
+      const yeniYerGordu = yeniYerKelimeleri.some((kelime) => kucukNot.includes(kelime));
+
+      let bonus = 0;
+      const yakalananlar = [];
+
+      if (sosyallesti) {
+        bonus += 8;
+        yakalananlar.push("Sosyalleşme (+8)");
+      }
+      if (yeniYerGordu) {
+        bonus += 8;
+        yakalananlar.push("Yeni Yer (+8)");
+      }
+
+      return { bonus, yakalananlar };
+    }
+
+    function verimHesapla(ogunler, sporlar, dersler, su, notMetni) {
+      let puan = 0;
+
+      // 1. Öğünler: Her öğün eşit puan (3 öğün = 30 puan)
+      puan += ogunler.length * 10;
+
+      // 2. Spor: Tüm dallar eşit (10 puan), Kardiyo daha az verim (4 puan)
+      sporlar.forEach((dal) => {
+        if (dal === "Kardiyo") {
+          puan += 4;
+        } else {
+          puan += 10;
+        }
+      });
+
+      // 3. Ders: Almanca tam ders puanı (25), Almanca yoksa diğer dersler daha düşük puan (12)
+      if (dersler.includes("Almanca")) {
+        puan += 25;
+      } else if (dersler.length > 0) {
+        puan += 12;
+      }
+
+      // 4. Su: Minimum 2.0 L hedefi (max 15 puan; altında orantılı düşer)
+      if (su >= minimumSu) {
+        puan += 15;
+      } else if (su > 0) {
+        puan += Math.round((su / minimumSu) * 15);
+      }
+
+      // 5. Gün Notu Bonusu: Sosyalleşme ve/veya yeni yer görme
+      const notAnalizi = notAnaliziYap(notMetni);
+      puan += notAnalizi.bonus;
+
+      return {
+        toplam: Math.min(puan, 100),
+        yakalananlar: notAnalizi.yakalanlar
+      };
+    }
+
+    function verimEtiketi(puan) {
+      if (puan >= 75) return { metin: `%${puan} — Yüksek Verim`, bg: "#fce7f3", renk: "#831843", sinir: "#c06c8d" };
+      if (puan >= 45) return { metin: `%${puan} — Orta Verim`, bg: "#fdf2f8", renk: "#9d174d", sinir: "#e29ab8" };
+      return { metin: `%${puan} — Düşük Verim`, bg: "#fae8f0", renk: "#702442", sinir: "#eab3c8" };
+    }
+
+    function listeyiCiz() {
+      ajandaListesi.innerHTML = "";
+
+      const sirali = [...kayitlar].sort((a, b) => a.hamTarih.localeCompare(b.hamTarih));
+
+      sirali.forEach((item) => {
+        const durum = verimEtiketi(item.verim);
+
+        const kart = document.createElement("div");
+        kart.className = "gun-satiri";
+        kart.style.borderLeftColor = durum.sinir;
+
+        const bonusRozeti = item.notBonuslari && item.notBonuslari.length
+          ? `<br><span class="not-bonus">Not Etkisi: ${item.notBonuslari.join(" • ")}</span>`
+          : "";
+
+        const icerik = document.createElement("div");
+        icerik.innerHTML =
+          `<div class="tarih-satir">` +
+            `<span>${item.tarih}</span>` +
+            `<span class="verim-rozet" style="background:${durum.bg}; color:${durum.renk};">${durum.metin}</span>` +
+          `</div>` +
+          `<div class="detay-metin">` +
+            `<strong>Öğün (${item.ogunler.length}/3):</strong> ${item.ogunler.length ? item.ogunler.join(", ") : "Yok"}<br>` +
+            `<strong>Spor:</strong> ${item.sporlar.length ? item.sporlar.join(", ") : "Yok"} | ` +
+            `<strong>Ders:</strong> ${item.dersler.length ? item.dersler.join(", ") : "Yok"} | ` +
+            `<strong>Su:</strong> ${item.su} L (Min: ${minimumSu} L)` +
+            (item.not ? `<br><strong>Not:</strong> ${item.not}` : "") +
+            bonusRozeti +
+          `</div>`;
+
+        const silBtn = document.createElement("button");
+        silBtn.className = "sil-btn";
+        silBtn.textContent = "Sil";
+        silBtn.addEventListener("click", function () {
+          kayitlar = kayitlar.filter((k) => k.id !== item.id);
+          localStorage.setItem("elaGunlukAjanda", JSON.stringify(kayitlar));
+          listeyiCiz();
+        });
+
+        kart.appendChild(icerik);
+        kart.appendChild(silBtn);
+        ajandaListesi.appendChild(kart);
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const seciliOgunler = Array.from(document.querySelectorAll('input[name="ogun"]:checked')).map((el) => el.value);
+      const seciliSporlar = Array.from(document.querySelectorAll('input[name="spor"]:checked')).map((el) => el.value);
+      const seciliDersler = Array.from(document.querySelectorAll('input[name="ders"]:checked')).map((el) => el.value);
+      const su = parseFloat(suMiktari.value) || 0;
+      const notMetni = gunNotu.value.trim();
+
+      const sonuc = verimHesapla(seciliOgunler, seciliSporlar, seciliDersler, su, notMetni);
+
+      const yeniGun = {
+        id: Date.now(),
+        hamTarih: tarihSecimi.value,
+        tarih: tarihiFormatla(tarihSecimi.value),
+        ogunler: seciliOgunler,
+        sporlar: seciliSporlar,
+        dersler: seciliDersler,
+        su: su,
+        not: notMetni,
+        verim: sonuc.toplam,
+        notBonuslari: sonuc.yakalananlar
+      };
+
+      kayitlar = kayitlar.filter((k) => k.hamTarih !== yeniGun.hamTarih);
+      kayitlar.push(yeniGun);
+
+      localStorage.setItem("elaGunlukAjanda", JSON.stringify(kayitlar));
+      listeyiCiz();
+      form.reset();
+      tarihSecimi.value = "2026-12-10";
+    });
+
+    listeyiCiz();
+  </script>
+</body>
+</html>
